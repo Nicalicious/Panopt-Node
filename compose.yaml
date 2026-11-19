@@ -1,0 +1,28 @@
+name: panopt-node
+services:
+  node:
+    image: panopt-node:development
+    build:
+      context: ./runtime
+      dockerfile: Dockerfile.lab
+    user: "${PANOPT_UID:-65532}:${PANOPT_GID:-65532}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    restart: unless-stopped
+    command: ["-network", "testnet", "-genesis", "/config/genesis.json", "-data", "/data/node", "-rpc-token-file", "/data/rpc-token", "-rpc-listen", "0.0.0.0:28777", "-rpc-tls-cert", "/data/admin-cert.pem", "-rpc-tls-key", "/data/admin-key.pem", "-p2p-listen", "0.0.0.0:28778", "-web-listen", "0.0.0.0:28779", "-peers", "${PANOPT_PEERS:-}"]
+    ports:
+      - "${PANOPT_BIND_IP:?Run scripts/setup.py first}:18777:28777"
+      - "${PANOPT_BIND_IP:?Run scripts/setup.py first}:28778:28778"
+      - "${PANOPT_BIND_IP:?Run scripts/setup.py first}:28779:28779"
+    volumes:
+      - ./state:/data
+      - ./genesis.json:/config/genesis.json:ro
+    healthcheck:
+      test: [CMD, /usr/local/bin/panoptlab, -healthcheck, "http://127.0.0.1:28779/api/status"]
+      interval: 15s
+      timeout: 5s
+      retries: 3

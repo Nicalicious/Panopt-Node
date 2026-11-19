@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panopt testnet security and transparency: live chain evidence, disclosed limitations, and audit status.">
+  <title>Security &amp; Transparency — Panopt</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico"><link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/site-polish.css?v=20261019">
+  <link rel="stylesheet" href="/assets/transparency.css">
+  <script src="/assets/transparency.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a class="brand" href="/"><img src="/assets/panopt_mark.png" alt="" width="38" height="38">PANOPT<span>PNPT</span></a><nav aria-label="Main navigation"><a href="/#network">Network</a><a href="/#mining-panel">Mining</a><a href="/#explorer">Explorer</a><a href="/transparency" aria-current="page">Transparency</a></nav></header>
+  <main id="main" class="transparency-main">
+    <div class="transparency-brand"><img src="/assets/security_transparency.png" alt="" width="60" height="60"><p class="eyebrow">SECURITY &amp; TRANSPARENCY</p></div>
+    <h1>Claims you can check.<br>Limits you should know.</h1>
+    <p class="intro">This page describes the running <strong>development testnet</strong>. It is an operator-authored status report, not an independent security audit or an approved mainnet release.</p>
+    <div class="notice"><strong>Development only</strong><p>Transactions and balances are public. Mining uses experimental SHA-256 consensus. Test coins are disposable and have no intended monetary value.</p></div>
+
+    <section class="section" aria-labelledby="live-title">
+      <div class="section-head"><div><p class="eyebrow">01 / LIVE EVIDENCE</p><h2 id="live-title">Read what this node reports.</h2></div><p id="live-state" class="connection" role="status" aria-live="polite">Connecting to testnet node…</p></div>
+      <div class="metrics"><article><span>Network ID</span><strong id="network-id">—</strong></article><article><span>Block height</span><strong id="chain-height">—</strong></article><article><span>Issued PNPT</span><strong id="issued-total">—</strong></article><article><span>Current difficulty</span><strong id="next-difficulty">—</strong><small>leading-zero bits for the next block</small></article></div>
+      <dl class="evidence-grid"><dt>Published v4 genesis hash</dt><dd><code id="expected-genesis">1fd55f75486c057e5fb21c1258c6a9c577814d20ebe7ec277820a192615d52ad</code></dd><dt>Genesis hash reported by this node</dt><dd><code id="live-genesis">—</code></dd><dt>Genesis comparison</dt><dd id="genesis-check">Awaiting node</dd><dt>Founder allocation</dt><dd id="founder-allocation">—</dd><dt>Mined after genesis</dt><dd id="mined-total">—</dd><dt>Fees burned</dt><dd id="burned-total">—</dd><dt>Historical issuance ceiling</dt><dd id="issuance-cap">—</dd><dt>Target block interval</dt><dd id="target-interval">—</dd></dl>
+      <p class="caption">These values come from this site's read-only node and refresh every five seconds. A matching hash is a consistency check against the published genesis, not proof that the operator is honest. Independent validation requires separately built node software and the same pinned genesis.</p>
+      <p class="evidence-links"><a href="/api/status">Inspect raw status JSON ↗</a><a href="/api/blocks">Inspect recent blocks JSON ↗</a><a href="/api/transactions">Inspect recent transactions JSON ↗</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="claims-title"><p class="eyebrow">02 / VERIFIED VS. PLANNED</p><h2 id="claims-title">What exists today.</h2><div class="disclosure-grid">
+      <article><span class="state">Running testnet</span><h3>Independent block validation</h3><p>Two primary Docker nodes have agreed on the v4 genesis and chain tip in operator checks. A separate LAN test node adopted the primary chain at height 1241; reverse-direction block propagation is not yet verified. The public replica provides a read-only explorer. This is a small operator-run lab, not evidence of a decentralized production network.</p></article>
+      <article><span class="state">Published rule</span><h3>Fixed height-based subsidy</h3><p>The testnet schedules 25,000 PNPT per 262,800 blocks across all miners and caps historical issuance at 25 million PNPT including one million at genesis. Calendar-time issuance is not fixed.</p></article>
+      <article><span class="state planned">Not implemented</span><h3>Private transactions and RandomX</h3><p>Sender keys, recipients, amounts and balances are visible in this lab. The current SHA-256 mining rule is not CPU-fair. Confidential transactions and a reviewed CPU-oriented proof of work remain planned. A separate, undeployed core prototype uses panopt: payment URIs and passes 1,280 of 1,280 offline-compatible unit tests with eight exclusions. Its new wallet-cache test covers empty wallets, not migration of populated wallets. That work does not change this lab's privacy or consensus.</p></article>
+      <article><span class="state planned">No independent audit</span><h3>Security review and release</h3><p>No external consensus, cryptographic or wallet audit has approved this code. There is no approved public wallet, miner download or mainnet release. Development source and checklist are currently private.</p></article>
+    </div></section>
+
+    <section class="section" aria-labelledby="risk-title"><p class="eyebrow">03 / OPEN RISKS</p><h2 id="risk-title">Problems we have measured.</h2><div class="risk-list">
+      <article><h3>Difficulty overshoots after miner changes</h3><p>A deterministic shock model found that v4's two-minute target is unstable when total hash power changes sharply. At 10× hash power, a modeled late 20-block span took 6,132 seconds versus a 2,400-second target; after a 1,000× drop, the first block took 120,000 seconds. These are model results, not forecasts. The rule is unsuitable for mainnet.</p></article>
+      <article><h3>Network and wallet hardening remain open</h3><p>Peer transport is experimental, founder coins are not yet consensus-vested, wallet seeds in the reference CLI are plaintext, and the protocol has not been reviewed for adversarial partitions, timestamps or chain reorganizations.</p></article>
+      <article><h3>Public access has limited protection</h3><p>Confirmed block and transfer lookup now indexes the retained chain. Eight concurrent searches and a bounded API request budget return HTTP 429 when exceeded. The limiter uses forwarded client addresses only from a configured trusted proxy; a two-host public check confirmed separate budgets. Persistent unique-visitor tracking has been removed. Gateway review and representative public load testing remain open.</p></article>
+    </div><p class="caption">The development team treats Security and Transparency as requirements to prove, not labels that make unfinished software safe. Last editorial review: 2026-10-22.</p></section>
+  </main>
+  <footer><p>Panopt / PNPT · Security and Transparency</p><small>Experimental development testnet · No financial security guarantee</small></footer>
+</body>
+</html>

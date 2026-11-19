@@ -1,0 +1,11 @@
+.local/
+.env
+state/
+bin/
+dist/
+__pycache__/
+*.pem
+*.key
+*.wallet
+*wallet*.json
+runtime/.gocache/

@@ -1,0 +1,10 @@
+# Only product source enters a Docker build context. Deployment plans, ops
+# scripts, host configuration, secrets and documentation stay outside it.
+*
+!go.mod
+!Dockerfile
+!Dockerfile.lab
+!cmd/
+!cmd/**
+!internal/
+!internal/**
