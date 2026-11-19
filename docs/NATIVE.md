@@ -1,6 +1,6 @@
 # Windows, Linux and macOS source builds
 
-Install Git, Python 3.10+ and Go 1.23+ using your platform's official installers or package manager. This repository supplies source, not signed native binaries. See [tested platform status](PLATFORMS.md); a successful cross-build does not establish native operation.
+Install Git, Python 3.10+ and Go 1.24+ using your platform's official installers or package manager. This repository supplies source, not signed native binaries. See [tested platform status](PLATFORMS.md); a successful cross-build does not establish native operation.
 
 From the repository root, build both tools:
 

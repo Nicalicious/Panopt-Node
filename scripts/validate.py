@@ -51,7 +51,7 @@ def main():
         checksum, name = line.split('  ', 1)
         if hashlib.sha256((ROOT / 'runtime' / name).read_bytes()).hexdigest() != checksum:
             problems.append('runtime/' + name + ': source manifest mismatch')
-    for name in ('setup.py', 'validate.py'):
+    for name in ('setup.py', 'setup_helpers.py', 'wallet.py', 'validate.py'):
         compile((ROOT / 'scripts' / name).read_text(), name, 'exec')
     if problems:
         raise SystemExit('\n'.join(sorted(set(problems))))

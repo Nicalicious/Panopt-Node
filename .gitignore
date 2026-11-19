@@ -1,6 +1,7 @@
 .local/
 .env
 state/
+wallets/
 bin/
 dist/
 __pycache__/

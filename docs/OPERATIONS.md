@@ -6,7 +6,7 @@ The software separates peer traffic, read-only explorer access and authenticated
 
 Setup generates a unique self-signed server certificate for the host IP you select and prints its SHA-256 fingerprint. Compare that fingerprint through a separate trusted channel before making a browser exception. Self-signed certificates are not automatically browser-trusted. Never install this server leaf as a root CA. No shared certificate or private key ships with the project.
 
-You may replace `state/admin-cert.pem` and `state/admin-key.pem` with your own valid matching certificate/key while the node is stopped. It must cover the exact IP or name entered in your browser. The generated certificate expires after one year; plan renewal. A new host IP requires a covering certificate. HTTP sent to an HTTPS management port, or HTTPS sent to the plain HTTP explorer port, will fail.
+You may replace `state/admin-cert.pem` and `state/admin-key.pem` with your own valid matching certificate/key while the node is stopped. It must cover the exact IP or name entered in your browser. The generated certificate expires after one year; plan renewal. For the separation between miner access and wallet passwords, see [wallet protection](WALLETS.md). A new host IP requires a covering certificate. HTTP sent to an HTTPS management port, or HTTPS sent to the plain HTTP explorer port, will fail.
 
 ## Peer connectivity
 
@@ -16,7 +16,7 @@ An offline endpoint can still appear in the configured-peer count. Diagnose a st
 
 ## Backups and access
 
-Stop the application before copying `state/`. Back up the wallet and credentials privately and test recovery with disposable funds. The directory contains an unencrypted wallet seed, a management token, a TLS private key and chain data. A wallet-file backup is essential; the chain alone does not recover its private seed.
+Stop the application before copying `state/`. Back up the wallet and credentials privately and test recovery with disposable funds. New encrypted wallets are in the separate `wallets/` directory, which is not mounted into the node container. Keep that backup and its wallet password privately. The `state/` directory contains a management token, a TLS private key and chain data; older installations may also retain a legacy plaintext wallet that must be protected. A wallet-file backup is essential; the chain alone does not recover its private seed.
 
 Unix setup uses restrictive file creation modes and maps Docker to the invoking UID/GID. Windows uses inherited directory ACLs; use a private user directory and restrict its ACLs. Windows ACL enforcement, OS service setup, native installers and unattended upgrades remain release gates.
 

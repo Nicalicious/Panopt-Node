@@ -2,7 +2,7 @@
 const byId = id => document.getElementById(id);
 const validAddress = address => /^pnpt1[0-9a-fA-F]{40}$/.test(address);
 let connected = false, polling = false, busy = false, addressDirty = false, settingsDirty = false;
-let savedAddress = '', mining = false, previousHashes = null, previousTime = 0;
+let savedAddress = '', mining = false, previousHashes = null, previousTime = 0, balanceBusy = false;
 
 async function request(path, method = 'GET', body, loginToken) {
   const headers = body ? {'Content-Type':'application/json'} : {};
@@ -40,6 +40,7 @@ function showStatus(status) {
   previousHashes = hashes; previousTime = now;
   savedAddress = status.miner_address || '';
   byId('current-payout').textContent = savedAddress ? 'Currently saved: ' + savedAddress : 'No payout wallet saved yet.';
+  updateWalletBalance();
   if (!addressDirty) byId('address').value = savedAddress;
   if (!settingsDirty) {
     byId('cpu').value = status.miner_cpu_percent;
@@ -133,3 +134,20 @@ byId('start').addEventListener('click', () => control('start'));
 byId('stop').addEventListener('click', () => control('stop'));
 refresh();
 setInterval(refresh, 5000);
+
+async function updateWalletBalance() {
+  if (!savedAddress) { byId('payout-balance').textContent = 'No payout address saved.'; return; }
+  if (balanceBusy) return;
+  balanceBusy = true;
+  const address = savedAddress;
+  try {
+    const account = await request('/api/account/' + encodeURIComponent(address));
+    if (savedAddress === address) byId('payout-balance').textContent = account.balance + ' PNPT';
+  } catch (_) { byId('payout-balance').textContent = 'Unavailable; check node connectivity.'; }
+  finally { balanceBusy = false; }
+}
+byId('copy-address').addEventListener('click', async () => {
+  if (!savedAddress) return;
+  try { await navigator.clipboard.writeText(savedAddress); byId('address-feedback').textContent = 'Public address copied.'; }
+  catch (_) { byId('address').focus(); byId('address').select(); byId('address-feedback').textContent = 'Select and copy the public address above.'; }
+});

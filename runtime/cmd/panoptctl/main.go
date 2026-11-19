@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"panopt.local/coin/internal/core"
+	"panopt.local/coin/internal/walletfile"
 	"path/filepath"
 	"strings"
 	"time"
@@ -29,19 +30,11 @@ func usage() {
   panoptctl mine-stop     [-node URL]
   panoptctl status        [-node URL]
   panoptctl peer-add      -url http://127.0.0.1:18778 [-node URL]
-Never publish wallet JSON: it contains your private seed.`)
+Use -wallet-password-stdin to create/unlock an encrypted development wallet.
+Never publish a wallet backup or password; legacy JSON contains an unencrypted seed.`)
 }
-func readWallet(path string) (core.Wallet, error) {
-	b, e := os.ReadFile(path)
-	if e != nil {
-		return core.Wallet{}, e
-	}
-	var w core.Wallet
-	if e = json.Unmarshal(b, &w); e != nil {
-		return w, e
-	}
-	_, e = w.Private()
-	return w, e
+func readWallet(path, password string) (core.Wallet, error) {
+	return walletfile.Read(path, password)
 }
 func req(method, node, path string, body any) ([]byte, error) {
 	var rd io.Reader
@@ -94,8 +87,21 @@ func run() error {
 	peerURL := fs.String("url", "", "peer URL")
 	network := fs.String("network", "testnet", "local or testnet")
 	manifestFile := fs.String("file", "", "existing genesis manifest")
+	passwordInput := fs.Bool("wallet-password-stdin", false, "read wallet password from stdin, never from command arguments")
 	if e := fs.Parse(os.Args[2:]); e != nil {
 		return e
+	}
+	password := ""
+	if *passwordInput {
+		raw, err := io.ReadAll(io.LimitReader(os.Stdin, 1026))
+		if err != nil {
+			return err
+		}
+		password = strings.TrimSuffix(strings.TrimSuffix(string(raw), "\n"), "\r")
+		clear(raw)
+		if password == "" || len(password) > 1024 {
+			return errors.New("invalid wallet password input")
+		}
 	}
 	switch cmd {
 	case "wallet-new":
@@ -103,27 +109,16 @@ func run() error {
 		if e != nil {
 			return e
 		}
-		if e = os.MkdirAll(filepath.Dir(*out), 0700); e != nil {
+		if e = walletfile.WriteNew(*out, w, password); e != nil {
 			return e
 		}
-		f, e := os.OpenFile(*out, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
-		if e != nil {
-			return e
+		if password == "" {
+			fmt.Println("Legacy plaintext test wallet; do not use for valuable funds.")
 		}
-		enc := json.NewEncoder(f)
-		enc.SetIndent("", "  ")
-		e = enc.Encode(w)
-		ce := f.Close()
-		if e != nil {
-			return e
-		}
-		if ce != nil {
-			return ce
-		}
-		fmt.Printf("Wallet saved to %s (PRIVATE SEED INSIDE)\nAddress: %s\n", *out, w.Address)
+		fmt.Printf("Wallet saved to %s\nAddress: %s\n", *out, w.Address)
 		return nil
 	case "genesis-create":
-		w, e := readWallet(*wallet)
+		w, e := readWallet(*wallet, password)
 		if e != nil {
 			return e
 		}
@@ -154,7 +149,7 @@ func run() error {
 		if strings.TrimSpace(*manifestFile) == "" {
 			return errors.New("-file PATH is required")
 		}
-		w, e := readWallet(*wallet)
+		w, e := readWallet(*wallet, password)
 		if e != nil {
 			return e
 		}
@@ -168,14 +163,14 @@ func run() error {
 		fmt.Printf("VERIFIED genesis=%s founder=%s allocation=%s PNPT\n", core.Genesis(p).Hash, w.Address, core.FormatCoins(core.FounderAllocation))
 		return nil
 	case "address":
-		w, e := readWallet(*wallet)
+		w, e := readWallet(*wallet, password)
 		if e != nil {
 			return e
 		}
 		fmt.Println(w.Address)
 		return nil
 	case "balance":
-		w, e := readWallet(*wallet)
+		w, e := readWallet(*wallet, password)
 		if e != nil {
 			return e
 		}
@@ -198,7 +193,7 @@ func run() error {
 		fmt.Println(string(out))
 		return nil
 	case "mine-start":
-		w, e := readWallet(*wallet)
+		w, e := readWallet(*wallet, password)
 		if e != nil {
 			return e
 		}
@@ -226,7 +221,7 @@ func run() error {
 		fmt.Println(string(b))
 		return nil
 	case "send":
-		w, e := readWallet(*wallet)
+		w, e := readWallet(*wallet, password)
 		if e != nil {
 			return e
 		}

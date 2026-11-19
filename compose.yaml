@@ -13,13 +13,16 @@ services:
     mem_limit: 512m
     cpus: 1.0
     restart: unless-stopped
-    command: ["-network", "testnet", "-genesis", "/config/genesis.json", "-data", "/data/node", "-rpc-token-file", "/data/rpc-token", "-rpc-listen", "0.0.0.0:28777", "-rpc-tls-cert", "/data/admin-cert.pem", "-rpc-tls-key", "/data/admin-key.pem", "-p2p-listen", "0.0.0.0:28778", "-web-listen", "0.0.0.0:28779", "-peers", "${PANOPT_PEERS:-}"]
+    command: ["-network", "testnet", "-genesis", "/config/genesis.json", "-data", "/data", "-rpc-token-file", "/config/rpc-token", "-rpc-listen", "0.0.0.0:28777", "-rpc-tls-cert", "/config/admin-cert.pem", "-rpc-tls-key", "/config/admin-key.pem", "-p2p-listen", "0.0.0.0:28778", "-web-listen", "0.0.0.0:28779", "-peers", "${PANOPT_PEERS:-}"]
     ports:
       - "${PANOPT_BIND_IP:?Run scripts/setup.py first}:18777:28777"
       - "${PANOPT_BIND_IP:?Run scripts/setup.py first}:28778:28778"
       - "${PANOPT_BIND_IP:?Run scripts/setup.py first}:28779:28779"
     volumes:
-      - ./state:/data
+      - ./state/node:/data
+      - ./state/rpc-token:/config/rpc-token:ro
+      - ./state/admin-cert.pem:/config/admin-cert.pem:ro
+      - ./state/admin-key.pem:/config/admin-key.pem:ro
       - ./genesis.json:/config/genesis.json:ro
     healthcheck:
       test: [CMD, /usr/local/bin/panoptlab, -healthcheck, "http://127.0.0.1:28779/api/status"]

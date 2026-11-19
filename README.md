@@ -2,19 +2,22 @@
 
 **Security and Transparency.** Public development source and setup guides for the Panopt v4 validating node and CPU solo miner. [Forgejo is the primary repository](https://git.panoptsecurity.com/Panopt/Panopt-Node); [GitHub is a file mirror](https://github.com/Nicalicious/Panopt-Node). This repository contains a clean runtime snapshot, not private engineering history or the separate C++ Core experiment.
 
-**Development preview only:** transparent transactions, experimental SHA-256 proof of work, disposable coins and an unencrypted test-wallet file. This is not the future private protocol, a production release or a signed installer. No valuable funds belong here.
+**Development preview only:** transparent transactions, experimental SHA-256 proof of work, disposable coins and a development wallet format. This is not the future private protocol, a production release or a signed installer. No valuable funds belong here.
 
 ## Start here
 
+**[Copy the Linux/macOS or Windows one-liner and follow the guided setup](docs/QUICKSTART.md).** It asks whether you need a wallet or already have a public payout address, generates a unique miner access password and leaves mining off until you enable it. New wallets are password-protected and kept outside the miner container.
+
 Every solo miner runs a validating node. A node can validate and relay without mining. One application provides the node, optional miner, read-only explorer and separate authenticated miner controls.
 
-1. [Docker setup](docs/DOCKER.md) — build and run the development runtime.
-2. [Windows, macOS and Linux](docs/NATIVE.md) — build from source and start natively.
-3. [Mining and node-only operation](docs/MINING.md) — payouts, CPU settings and rewards.
-4. [Connections, certificates and recovery](docs/OPERATIONS.md).
-5. [Platform evidence and limitations](docs/PLATFORMS.md).
+1. [One-command guided setup](docs/QUICKSTART.md) — Docker, new/existing wallet, passwords and mining.
+2. [Docker details](docs/DOCKER.md) — build and run the development runtime.
+3. [Windows, macOS and Linux](docs/NATIVE.md) — build from source and start natively.
+4. [Mining and node-only operation](docs/MINING.md) — payouts, CPU settings and rewards.
+5. [Connections, certificates and recovery](docs/OPERATIONS.md).
+6. [Platform evidence and limitations](docs/PLATFORMS.md).
 
-Python 3.10+ runs the setup helper. Choose Docker with Compose, or Go 1.23+ for a native build. Native binaries and signed installers are not supplied in this preview. Docker Desktop runs Linux containers on Windows and macOS; this does not establish native compatibility there.
+Python 3.10+ runs the guided setup helper. Choose Docker with Compose, or Go 1.24+ for a native build. Native binaries and signed installers are not supplied in this preview. Docker Desktop runs Linux containers on Windows and macOS; this does not establish native compatibility there.
 
 ## Join the correct network
 
@@ -22,7 +25,7 @@ The included public manifest pins development network `panopt-testnet-v4` and ge
 
 ## Source and builds
 
-`runtime/` is the operator-neutral Go runtime snapshot from engineering commit `2c420a0`, with preview guidance corrected in this repository. `runtime/MANIFEST.sha256` is regenerated for this public snapshot. Runtime license: [MIT](LICENSE). Public setup scripts and documentation use that same license.
+`runtime/` is based on the operator-neutral Go snapshot from engineering commit `2c420a0`, with distribution onboarding, encrypted wallet-file support and miner UI improvements maintained here. Its consensus rules are unchanged. `runtime/MANIFEST.sha256` is regenerated for this public snapshot. Runtime license: [MIT](LICENSE). Public setup scripts and documentation use that same license.
 
 ```sh
 cd runtime
@@ -31,6 +34,6 @@ go build -trimpath -buildvcs=false -o ../bin/panoptlab ./cmd/panoptlab
 go build -trimpath -buildvcs=false -o ../bin/panoptctl ./cmd/panoptctl
 ```
 
-Private infrastructure, credentials, wallet seeds and internal deployment files must never be committed. Generated installation state stays in the ignored `state/` directory. Do not attach that directory to an issue.
+Private infrastructure, credentials, wallet seeds and internal deployment files must never be committed. Generated installation state stays in ignored `state/` and encrypted wallet backups in ignored `wallets/`. Do not attach either directory to an issue.
 
 See [release status](RELEASES.md) before using any tag. A checksum detects accidental changes; it is not a security audit or signing certificate.
