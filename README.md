@@ -4,6 +4,15 @@
 
 **Development preview only:** transparent transactions, experimental SHA-256 proof of work, disposable coins and a development wallet format. This is not the future private protocol, a production release or a signed installer. No valuable funds belong here.
 
+## Separate native desktop preview
+
+The native Core desktop interface is a separate application from this repository's
+legacy Go v4 runtime. This version 0.2.35 capture (2026-12-06) uses illustrative
+sample data and an example address. It does not demonstrate Go wallet or network
+compatibility, a live wallet, or platform or production acceptance.
+
+![Separate native desktop wallet with illustrative sample data](docs/screenshots/app-wallet-0.2.35.png)
+
 ## Start here
 
 **[Copy the Linux/macOS or Windows one-liner and follow the guided setup](docs/QUICKSTART.md).** It asks whether you need a wallet or already have a public payout address, generates a unique miner access password and leaves mining off until you enable it. New wallets are password-protected and kept outside the miner container.
