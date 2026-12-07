@@ -1,3 +1,5 @@
+> ARCHIVED LEGACY GO v4: Historical instructions only; not for the current native Panopt network. Do not use these commands to join the current chain. See [current downloads and instructions](../README.md#current-panopt-downloads).
+
 # Mining, payouts and node-only operation
 
 Every solo miner runs a validating node. It checks blocks and transactions, stores its chain, connects to peers and builds candidate blocks. Mining adds hash attempts. **Stop mining** leaves validation and relay running; closing the entire application does not.

@@ -1,3 +1,5 @@
+> ARCHIVED LEGACY GO v4: Historical instructions only; not for the current native Panopt network. Do not use these commands to join the current chain. See [current downloads and instructions](../README.md#current-panopt-downloads).
+
 # Wallet and miner access are separate
 
 | Item | Purpose | Location and handling |

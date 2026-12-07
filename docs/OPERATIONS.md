@@ -1,3 +1,5 @@
+> ARCHIVED LEGACY GO v4: Historical instructions only; not for the current native Panopt network. Do not use these commands to join the current chain. See [current downloads and instructions](../README.md#current-panopt-downloads).
+
 # Connections, credentials and backups
 
 The software separates peer traffic, read-only explorer access and authenticated management. Do not publish the management port to the internet. A browser sign-in token controls this miner; a wallet seed controls funds. They are different secrets. Neither belongs in a URL, screenshot, support issue or repository.

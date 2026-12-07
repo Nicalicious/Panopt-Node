@@ -1,3 +1,5 @@
+> ARCHIVED LEGACY GO v4: Historical instructions only; not for the current native Panopt network. Do not use these commands to join the current chain. See [current downloads and instructions](../README.md#current-panopt-downloads).
+
 # One-command Docker setup
 
 Install **Docker with Compose, Git and Python 3.10+** first. Start Docker Desktop if using Windows or macOS, with Linux containers enabled. No Go installation is needed for Docker mode. Copy one line below into your terminal; it downloads the pinned public source and starts the guided local setup.

@@ -1,3 +1,5 @@
+> ARCHIVED LEGACY GO v4: Historical instructions only; not for the current native Panopt network. Do not use these commands to join the current chain. See [current downloads and instructions](../README.md#current-panopt-downloads).
+
 For the easiest route, use the [guided one-command quickstart](QUICKSTART.md). The explicit flags below are optional for operators.
 
 # Docker: node and optional miner

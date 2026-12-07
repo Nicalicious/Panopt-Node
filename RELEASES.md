@@ -1,3 +1,5 @@
+> ARCHIVED LEGACY GO v4: Historical release records only; not releases of the current native Panopt application or network. See [current downloads and instructions](README.md#current-panopt-downloads).
+
 # Development distribution status
 
 ## onboarding-2026.11.18
